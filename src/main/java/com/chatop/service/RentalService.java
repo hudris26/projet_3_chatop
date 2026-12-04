@@ -1,21 +1,25 @@
 package com.chatop.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional;
 
+import com.chatop.dto.rental.RentalCreationResponse;
 import com.chatop.dto.rental.RentalResponse;
+
 import com.chatop.dto.rental.RentalsResponse;
 import com.chatop.repository.RentalRepository;
 
-import org.springframework.transaction.annotation.Transactional;
+import com.chatop.entity.Rental;
+import com.chatop.entity.User;
+
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-import org.springframework.web.multipart.MultipartFile;
 
-import com.chatop.dto.rental.RentalCreationResponse;
-import com.chatop.entity.Rental;
-import com.chatop.entity.User;
 
 @Service
 public class RentalService {
@@ -34,7 +38,7 @@ public class RentalService {
     public RentalsResponse getAllRentals() {
         var rentals = rentalRepository.findAll()
                 .stream()
-                .map(RentalResponse::from)
+                .map(rental -> RentalResponse.from(rental, rental.getPicture()))
                 .toList();
 
         return new RentalsResponse(rentals);
@@ -66,4 +70,13 @@ public class RentalService {
 
         return new RentalCreationResponse("Rental created !");
     }
+
+    @Transactional(readOnly = true)
+    public RentalResponse getRentalById(Integer rentalId) {
+        Rental rental = rentalRepository.findById(rentalId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rental not found"));
+
+        return RentalResponse.from(rental, rental.getPicture());
+    }
+
 }

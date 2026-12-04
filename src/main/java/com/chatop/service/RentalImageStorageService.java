@@ -5,6 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -15,6 +16,12 @@ public class RentalImageStorageService {
 
     private final Path uploadDirectory =
             Path.of("uploads").toAbsolutePath().normalize();
+
+    private final String publicBaseUrl;
+
+    public RentalImageStorageService(@Value("${app.public-base-url:http://localhost:8080}") String publicBaseUrl) {
+        this.publicBaseUrl = publicBaseUrl.replaceAll("/+$", "");
+    }
 
     public String store(MultipartFile picture) {
         if (picture == null || picture.isEmpty()) {
@@ -44,6 +51,6 @@ public class RentalImageStorageService {
                     exception);
         }
 
-        return "/uploads/" + filename;
+        return publicBaseUrl + "/uploads/" + filename;
     }
 }

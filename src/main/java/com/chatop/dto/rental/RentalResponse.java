@@ -17,13 +17,13 @@ public record RentalResponse(
         @JsonProperty("created_at") LocalDateTime createdAt,
         @JsonProperty("updated_at") LocalDateTime updatedAt) {
 
-    public static RentalResponse from(Rental rental) {
+    public static RentalResponse from(Rental rental, String picture) {
         return new RentalResponse(
                 rental.getId(),
                 rental.getName(),
                 rental.getSurface(),
                 rental.getPrice(),
-                rental.getPicture(),
+                picture,
                 rental.getDescription(),
                 rental.getOwner().getId(),
                 rental.getCreatedAt(),
