@@ -19,7 +19,7 @@ public class RentalImageStorageService {
 
     private final String publicBaseUrl;
 
-    public RentalImageStorageService(@Value("${app.public-base-url:http://localhost:8080}") String publicBaseUrl) {
+    public RentalImageStorageService(@Value("${app.public-base-url:http://localhost:8080/api}") String publicBaseUrl) {
         this.publicBaseUrl = publicBaseUrl.replaceAll("/+$", "");
     }
 

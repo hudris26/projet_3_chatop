@@ -19,7 +19,7 @@ public class AuthController {
 
     private final AuthService authService;
 
-    @PostMapping("/api/auth/register")
+    @PostMapping("/auth/register")
     public AuthResponse register(@RequestBody RegisterRequest request) {
         return authService.register(request);
     }
@@ -28,12 +28,12 @@ public class AuthController {
         this.authService = authService;
     }
 
-    @PostMapping("/api/auth/login")
+    @PostMapping("/auth/login")
     public AuthResponse login(@RequestBody LoginRequest request) {
         return authService.login(request);
     }
 
-    @GetMapping("/api/auth/me")
+    @GetMapping("/auth/me")
     public UserResponse me(@AuthenticationPrincipal User user) {
         return UserResponse.from(user);
     }

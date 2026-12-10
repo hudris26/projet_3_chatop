@@ -21,7 +21,7 @@ import com.chatop.entity.User;
 
 
 @RestController
-@RequestMapping("/api/rentals")
+@RequestMapping("/rentals")
 public class RentalController {
 
     private final RentalService rentalService;
