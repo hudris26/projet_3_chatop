@@ -13,6 +13,7 @@ import com.chatop.dto.auth.UserResponse;
 import com.chatop.entity.User;
 
 import com.chatop.service.AuthService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
 @RestController
 public class AuthController {
@@ -34,6 +35,7 @@ public class AuthController {
     }
 
     @GetMapping("/auth/me")
+    @SecurityRequirement(name = "bearerAuth")
     public UserResponse me(@AuthenticationPrincipal User user) {
         return UserResponse.from(user);
     }

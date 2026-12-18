@@ -1,9 +1,17 @@
 package com.chatop.dto.auth;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "Informations nécessaires à la création d'un compte")
 public class RegisterRequest {
-    
+
+    @Schema(description = "Adresse e-mail du compte", example = "jean@example.com")
     private String email;
+
+    @Schema(description = "Nom de l'utilisateur", example = "Jean Dupont")
     private String name;
+
+    @Schema(description = "Mot de passe du compte", example = "MotDePasse123!")
     private String password;
 
     // Getters and Setters

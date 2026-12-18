@@ -5,9 +5,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 
 import com.chatop.dto.rental.RentalCreationResponse;
+import com.chatop.dto.rental.RentalUpdateResponse;
 import com.chatop.dto.rental.RentalResponse;
+import com.chatop.dto.rental.RentalUpdateRequest;
 
 import com.chatop.dto.rental.RentalsResponse;
 import com.chatop.repository.RentalRepository;
@@ -27,9 +31,7 @@ public class RentalService {
     private final RentalRepository rentalRepository;
     private final RentalImageStorageService imageStorageService;
 
-    public RentalService(
-            RentalRepository rentalRepository,
-            RentalImageStorageService imageStorageService) {
+    public RentalService(RentalRepository rentalRepository, RentalImageStorageService imageStorageService) {
         this.rentalRepository = rentalRepository;
         this.imageStorageService = imageStorageService;
     }
@@ -77,6 +79,38 @@ public class RentalService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rental not found"));
 
         return RentalResponse.from(rental, rental.getPicture());
+    }
+
+    @Transactional
+    public RentalUpdateResponse updateRental(@RequestBody RentalUpdateRequest request,
+                                             @AuthenticationPrincipal User owner, 
+                                             Integer id) {
+
+        Rental rental = rentalRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rental not found"));
+
+        if (!rental.getOwner().getId().equals(owner.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You are not the owner of this rental");
+        }
+
+
+        if (request.getName() != null) {
+            rental.setName(request.getName());
+        }
+        if (request.getSurface() != null) {
+            rental.setSurface(request.getSurface());
+        }
+        if (request.getPrice() != null) {
+            rental.setPrice(request.getPrice());
+        }
+        if (request.getDescription() != null) {
+            rental.setDescription(request.getDescription());
+        }
+        rental.setUpdatedAt(LocalDateTime.now());
+
+        rentalRepository.save(rental);
+
+        return new RentalUpdateResponse("Rental updated !");
     }
 
 }

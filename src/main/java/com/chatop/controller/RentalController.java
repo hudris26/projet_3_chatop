@@ -11,15 +11,21 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.http.MediaType;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springdoc.core.annotations.ParameterObject;
 
 import com.chatop.dto.rental.RentalCreationResponse;
 import com.chatop.dto.rental.RentalsResponse;
 import com.chatop.dto.rental.RentalResponse;
+import com.chatop.dto.rental.RentalUpdateResponse;
+import com.chatop.dto.rental.RentalUpdateRequest;
 import com.chatop.service.RentalService;
 import com.chatop.entity.User;
+import org.springframework.web.bind.annotation.PutMapping;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
 
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping("/rentals")
 public class RentalController {
@@ -51,5 +57,14 @@ public class RentalController {
     @GetMapping("/{id}")
     public RentalResponse getRentalById(@PathVariable Integer id) {
         return rentalService.getRentalById(id);
+    }
+
+    @PutMapping("/{id}")
+    public RentalUpdateResponse putRentalById(
+        @PathVariable Integer id, 
+        @ParameterObject @ModelAttribute RentalUpdateRequest request, 
+        @AuthenticationPrincipal User owner) {
+        
+        return rentalService.updateRental(request, owner, id);
     }
 }
