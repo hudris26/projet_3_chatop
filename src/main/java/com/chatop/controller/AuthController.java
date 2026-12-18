@@ -20,6 +20,12 @@ public class AuthController {
 
     private final AuthService authService;
 
+    /**
+     * Registers a new user and returns an authentication token.
+     *
+     * @param request registration details
+     * @return the authentication token
+     */
     @PostMapping("/auth/register")
     public AuthResponse register(@RequestBody RegisterRequest request) {
         return authService.register(request);
@@ -29,11 +35,23 @@ public class AuthController {
         this.authService = authService;
     }
 
+    /**
+     * Authenticates a user and returns an authentication token.
+     *
+     * @param request login credentials
+     * @return the authentication token
+     */
     @PostMapping("/auth/login")
     public AuthResponse login(@RequestBody LoginRequest request) {
         return authService.login(request);
     }
 
+    /**
+     * Returns the profile of the authenticated user.
+     *
+     * @param user authenticated user
+     * @return the user's profile
+     */
     @GetMapping("/auth/me")
     @SecurityRequirement(name = "bearerAuth")
     public UserResponse me(@AuthenticationPrincipal User user) {

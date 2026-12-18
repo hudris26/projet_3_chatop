@@ -23,6 +23,13 @@ public class MessageController {
         this.messageService = messageService;
     }
 
+    /**
+     * Sends a message from the authenticated user about a rental.
+     *
+     * @param request message details
+     * @param user authenticated user
+     * @return a message confirmation
+     */
     @PostMapping
     public MessageResponse sendMessage(
             @RequestBody MessageRequest request,

@@ -5,8 +5,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 
 import com.chatop.dto.rental.RentalCreationResponse;
 import com.chatop.dto.rental.RentalUpdateResponse;
@@ -82,8 +80,8 @@ public class RentalService {
     }
 
     @Transactional
-    public RentalUpdateResponse updateRental(@RequestBody RentalUpdateRequest request,
-                                             @AuthenticationPrincipal User owner, 
+    public RentalUpdateResponse updateRental(RentalUpdateRequest request,
+                                             User owner,
                                              Integer id) {
 
         Rental rental = rentalRepository.findById(id)

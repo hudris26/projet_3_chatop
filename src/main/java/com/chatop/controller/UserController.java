@@ -20,6 +20,12 @@ public class UserController {
         this.userService = userService;
     }
 
+    /**
+     * Returns the user identified by their ID.
+     *
+     * @param id user ID
+     * @return the user's profile
+     */
     @GetMapping("/{id}")
     public UserResponse getUserById(@PathVariable Integer id) {
         return userService.getUserById(id);

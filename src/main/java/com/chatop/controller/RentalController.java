@@ -36,11 +36,27 @@ public class RentalController {
         this.rentalService = rentalService;
     }
 
+    /**
+     * Returns all rentals.
+     *
+     * @return the list of rentals
+     */
     @GetMapping
     public RentalsResponse getAllRentals() {
         return rentalService.getAllRentals();
     }
 
+    /**
+     * Creates a rental with its uploaded picture.
+     *
+     * @param name rental name
+     * @param surface rental surface
+     * @param price rental price
+     * @param description rental description
+     * @param picture rental picture
+     * @param owner authenticated owner
+     * @return a creation confirmation
+     */
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public RentalCreationResponse createRental(
             @RequestParam("name") String name,
@@ -54,11 +70,25 @@ public class RentalController {
                 name, surface, price, description, picture, owner);
     }
 
+    /**
+     * Returns the rental identified by its ID.
+     *
+     * @param id rental ID
+     * @return the requested rental
+     */
     @GetMapping("/{id}")
     public RentalResponse getRentalById(@PathVariable Integer id) {
         return rentalService.getRentalById(id);
     }
 
+    /**
+     * Updates the authenticated owner's rental.
+     *
+     * @param id rental ID
+     * @param request fields to update
+     * @param owner authenticated owner
+     * @return an update confirmation
+     */
     @PutMapping("/{id}")
     public RentalUpdateResponse putRentalById(
         @PathVariable Integer id, 
